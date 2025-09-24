@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تسجيل الطلاب - Dictation Records</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .login-card {
+            max-width: 400px;
+            margin: 100px auto;
+        }
+
+        /* Headers */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .user-info {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* Deductions Section */
+        .deductions-section {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .deduction-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .deduction-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .deduction-btn {
+            background-color: #34495e;
+            color: white;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .deduction-btn:hover {
+            background-color: #2c3e50;
+        }
+
+        .deductions-display {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+
+        .deduction-item {
+            display: inline-block;
+            background: white;
+            padding: 5px 10px;
+            margin: 2px;
+            border-radius: 3px;
+            border: 1px solid #bdc3c7;
+        }
+
+        .computed-score {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .computed-score div {
+            font-size: 20px;
+        }
+
+        /* Tables */
+        .level-section {
+            margin-bottom: 30px;
+        }
+
+        .level-section h3 {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            border-radius: 4px 4px 0 0;
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        tr.passed {
+            background-color: #d4edda !important;
+        }
+
+        tr.failed {
+            background-color: #f8d7da !important;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* Search */
+        #searchBox {
+            font-size: 18px;
+            padding: 12px;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .level-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .deduction-buttons, .deduction-group {
+                flex-direction: column;
+            }
+            
+            .computed-score {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .level-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            input, select, button {
+                font-size: 16px;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        button:focus, input:focus, select:focus {
+            outline: 2px solid #3498db;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Card -->
+    <div id="loginCard" class="card login-card">
+        <h2>تسجيل الدخول</h2>
+        <div class="form-group">
+            <label for="loginEmail">البريد الإلكتروني:</label>
+            <input type="email" id="loginEmail" placeholder="example@email.com">
+        </div>
+        <button id="loginButton" class="btn-primary">تسجيل الدخول</button>
+    </div>
+
+    <!-- Main App Container (hidden initially) -->
+    <div id="app" class="container hidden">
+        <!-- Header -->
+        <header>
+            <h1>نظام تسجيل نتائج الطلاب</h1>
+            <div id="userInfo" class="user-info"></div>
+        </header>
+
+        <!-- Add Student Card -->
+        <div class="card">
+            <h2>إضافة طالب جديد</h2>
+            <form id="studentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student_name">الاسم:</label>
+                        <input type="text" id="student_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student_level">المستوى:</label>
+                        <select id="student_level">
+                            <option value="1">1 - المهرة</option>
+                            <option value="2">2 - المدرسة</option>
+                            <option value="3">3 - تمهيدي</option>
+                            <option value="4">4 - أول</option>
+                            <option value="5">5 - ثاني</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student_subject">المقرر:</label>
+                        <select id="student_subject">
+                            <option value="سرد جزء">سرد جزء</option>
+                            <option value="اختبار أسبوعي">اختبار أسبوعي</option>
+                            <option value="سرد أسبوعي">سرد أسبوعي</option>
+                            <option value="اختبار شهري">اختبار شهري</option>
+                            <option value="اختبار 5 أجزاء">اختبار 5 أجزاء</option>
+                            <option value="مراجعة تراكمية">مراجعة تراكمية</option>
+                            <option value="حديث عهد تراكمي">حديث عهد تراكمي</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="monthNameGroup" style="display: none;">
+                        <label for="monthName">اسم الشهر:</label>
+                        <input type="text" id="monthName">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student_from">من:</label>
+                        <input type="text" id="student_from">
+                    </div>
+                    <div class="form-group">
+                        <label for="student_to">إلى:</label>
+                        <input type="text" id="student_to">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="student_final">الدرجة الكاملة:</label>
+                    <input type="number" id="student_final" value="100" min="0">
+                </div>
+
+                <!-- Deductions Section -->
+                <div class="deductions-section">
+                    <h3>الخصومات</h3>
+                    
+                    <div class="deduction-buttons">
+                        <button type="button" id="normalDeductionBtn" class="btn-secondary">خصم عادي</button>
+                        <button type="button" id="percentDeductionBtn" class="btn-secondary">خصم مئوي</button>
+                    </div>
+
+                    <!-- Normal Deductions -->
+                    <div id="normalGroup" class="deduction-group hidden">
+                        <button type="button" class="deduction-btn" data-type="fixed" data-value="prompt">شكل</button>
+                        <button type="button" class="deduction-btn" data-type="fixed" data-value="prompt">فتح</button>
+                        <button type="button" class="deduction-btn" data-type="percent" data-value="0.5">تنبيه</button>
+                        <button type="button" class="deduction-btn" data-type="percent" data-value="0.25">تجويد</button>
+                    </div>
+
+                    <!-- Percentage Deductions -->
+                    <div id="percentGroup" class="deduction-group hidden">
+                        <button type="button" class="deduction-btn" data-type="percent" data-value="10">شكل</button>
+                        <button type="button" class="deduction-btn" data-type="percent" data-value="10">فتح</button>
+                        <button type="button" class="deduction-btn" data-type="percent" data-value="5">تنبيه</button>
+                        <button type="button" class="deduction-btn" data-type="percent" data-value="2.5">تجويد</button>
+                    </div>
+
+                    <div class="deductions-display">
+                        <h4>الخصومات المطبقة:</h4>
+                        <div id="deductionsDisplay"></div>
+                    </div>
+
+                    <div class="computed-score">
+                        <button type="button" id="calculateDeductions" class="btn-secondary">طرح الخصومات</button>
+                        <div>
+                            <strong>الدرجة المحصلة: </strong>
+                            <span id="computedScore">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="student_result">النتيجة:</label>
+                    <select id="student_result">
+                        <option value="ناجح">ناجح</option>
+                        <option value="راسب">راسب</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">➕ إضافة الطالب</button>
+            </form>
+        </div>
+
+        <!-- Search -->
+        <div class="card">
+            <div class="form-group">
+                <label for="searchBox">بحث:</label>
+                <input type="text" id="searchBox" placeholder="ابحث بالاسم، الدرجة، المقرر، أو الشهر...">
+            </div>
+        </div>
+
+        <!-- Level Tables -->
+        <div id="levelSections"></div>
+
+        <!-- Global Statistics -->
+        <div id="globalStats" class="card">
+            <h2>الإحصائيات العامة</h2>
+            <div id="statsContent"></div>
+            <button id="downloadAllPDF" class="btn-primary">⬇ تنزيل PDF (الكل)</button>
+        </div>
+    </div>
+
+    <script>
+        // انتظر حتى يتم تحميل الصفحة بالكامل
+        document.addEventListener('DOMContentLoaded', function() {
+            class StudentManager {
+                constructor() {
+                    this.storageKey = 'students_v3';
+                    this.userEmailKey = 'userEmail';
+                    this.currentDeductions = [];
+                    this.init();
+                }
+
+                init() {
+                    this.bindEvents();
+                    this.checkLoginStatus();
+                    this.renderAll();
+                }
+
+                bindEvents() {
+                    // Login
+                    const loginButton = document.getElementById('loginButton');
+                    if (loginButton) {
+                        loginButton.addEventListener('click', () => this.handleLogin());
+                    }
+                    
+                    // Form events
+                    const studentForm = document.getElementById('studentForm');
+                    if (studentForm) {
+                        studentForm.addEventListener('submit', (e) => this.handleAddStudent(e));
+                    }
+                    
+                    const subjectSelect = document.getElementById('student_subject');
+                    if (subjectSelect) {
+                        subjectSelect.addEventListener('change', () => this.toggleMonthField());
+                    }
+                    
+                    // Deduction buttons
+                    const normalDeductionBtn = document.getElementById('normalDeductionBtn');
+                    if (normalDeductionBtn) {
+                        normalDeductionBtn.addEventListener('click', () => this.showDeductionGroup('normal'));
+                    }
+                    
+                    const percentDeductionBtn = document.getElementById('percentDeductionBtn');
+                    if (percentDeductionBtn) {
+                        percentDeductionBtn.addEventListener('click', () => this.showDeductionGroup('percent'));
+                    }
+                    
+                    const calculateDeductions = document.getElementById('calculateDeductions');
+                    if (calculateDeductions) {
+                        calculateDeductions.addEventListener('click', () => this.calculateFinalScore());
+                    }
+                    
+                    // Search
+                    const searchBox = document.getElementById('searchBox');
+                    if (searchBox) {
+                        searchBox.addEventListener('input', () => this.renderAll());
+                    }
+                    
+                    // PDF exports
+                    const downloadAllPDF = document.getElementById('downloadAllPDF');
+                    if (downloadAllPDF) {
+                        downloadAllPDF.addEventListener('click', () => this.downloadStatsPDF('all'));
+                    }
+                }
+
+                checkLoginStatus() {
+                    const userEmail = localStorage.getItem(this.userEmailKey);
+                    if (userEmail) {
+                        this.showMainApp(userEmail);
+                    }
+                }
+
+                handleLogin() {
+                    const emailInput = document.getElementById('loginEmail');
+                    if (!emailInput) return;
+                    
+                    const email = emailInput.value.trim();
+                    if (email && this.isValidEmail(email)) {
+                        localStorage.setItem(this.userEmailKey, email);
+                        this.showMainApp(email);
+                    } else {
+                        alert('يرجى إدخال بريد إلكتروني صحيح');
+                    }
+                }
+
+                isValidEmail(email) {
+                    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                }
+
+                showMainApp(email) {
+                    const loginCard = document.getElementById('loginCard');
+                    const app = document.getElementById('app');
+                    const userInfo = document.getElementById('userInfo');
+                    
+                    if (loginCard) loginCard.classList.add('hidden');
+                    if (app) app.classList.remove('hidden');
+                    if (userInfo) userInfo.textContent = `مرحباً: ${email}`;
+                }
+
+                toggleMonthField() {
+                    const subject = document.getElementById('student_subject').value;
+                    const monthGroup = document.getElementById('monthNameGroup');
+                    if (monthGroup) {
+                        monthGroup.style.display = subject === 'اختبار شهري' ? 'block' : 'none';
+                    }
+                }
+
+                showDeductionGroup(type) {
+                    const normalGroup = document.getElementById('normalGroup');
+                    const percentGroup = document.getElementById('percentGroup');
+                    
+                    if (normalGroup) normalGroup.classList.add('hidden');
+                    if (percentGroup) percentGroup.classList.add('hidden');
+                    
+                    const group = type === 'normal' ? 'normalGroup' : 'percentGroup';
+                    const targetGroup = document.getElementById(group);
+                    if (targetGroup) {
+                        targetGroup.classList.remove('hidden');
+                    }
+                    
+                    // Bind deduction buttons
+                    this.bindDeductionButtons();
+                }
+
+                bindDeductionButtons() {
+                    const buttons = document.querySelectorAll('.deduction-btn');
+                    buttons.forEach(btn => {
+                        // إزالة أي معالجات سابقة لمنع التكرار
+                        btn.onclick = null;
+                        btn.addEventListener('click', (e) => this.addDeduction(e.target));
+                    });
+               
